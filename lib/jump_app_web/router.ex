@@ -17,7 +17,11 @@ defmodule JumpAppWeb.Router do
   scope "/", JumpAppWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", ConversionLive.Index, :index
+    live "/conversions", ConversionLive.Index, :index
+    live "/conversions/new", ConversionLive.Form, :new
+    live "/conversions/:id", ConversionLive.Show, :show
+    live "/conversions/:id/edit", ConversionLive.Form, :edit
   end
 
   # Other scopes may use custom stacks.
